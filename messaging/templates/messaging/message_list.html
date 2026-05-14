@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Mensajes{% endblock %}
+
+{% block content %}
+<h2>Mensajes</h2>
+<a href="{% url 'message_create' %}">Enviar mensaje</a>
+{% if messages %}
+<ul>
+{% for message in messages %}
+<li{% if not message.read %} style="font-weight: bold;"{% endif %}><a href="{% url 'message_detail' message.pk %}">{{ message.subject }}</a> - De: {{ message.sender }} - {{ message.date }}</li>
+{% endfor %}
+</ul>
+{% else %}
+<p>No tienes mensajes.</p>
+{% endif %}
+{% endblock %}

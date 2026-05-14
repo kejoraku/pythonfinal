@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Perfil{% endblock %}
+
+{% block content %}
+<h2>Perfil de {{ user.username }}</h2>
+<p>Nombre: {{ user.profile.first_name }}</p>
+<p>Apellido: {{ user.profile.last_name }}</p>
+<p>Email: {{ user.profile.email }}</p>
+{% if user.profile.avatar %}
+<img src="{{ user.profile.avatar.url }}" alt="Avatar">
+{% endif %}
+<p>Bio: {{ user.profile.bio }}</p>
+<p>Cumpleaños: {{ user.profile.birthday }}</p>
+<a href="{% url 'profile_edit' %}">Editar perfil</a>
+<a href="{% url 'password_change' %}">Cambiar contraseña</a>
+{% endblock %}

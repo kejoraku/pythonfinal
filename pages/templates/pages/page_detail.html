@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page.title }}{% endblock %}
+
+{% block content %}
+<h2>{{ page.title }}</h2>
+{% if page.image %}
+<img src="{{ page.image.url }}" alt="{{ page.title }}">
+{% endif %}
+<p>{{ page.content }}</p>
+<p>Autor: {{ page.author }}</p>
+<p>Fecha: {{ page.date }}</p>
+{% if user.is_authenticated and user == page.author %}
+<a href="{% url 'page_update' page.slug %}">Editar</a>
+<a href="{% url 'page_delete' page.slug %}">Eliminar</a>
+{% endif %}
+{% endblock %}
